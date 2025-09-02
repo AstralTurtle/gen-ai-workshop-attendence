@@ -10,5 +10,5 @@ wheels/
 .venv
 
 # Excel files
-.lsx
-.xlsx
+*.lsx
+*.xlsx
