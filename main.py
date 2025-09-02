@@ -1,6 +1,4 @@
-from datetime import datetime
 import pandas as pd
-import numpy as np
 import argparse
 
 
@@ -15,9 +13,6 @@ def main(attendence_path, registration_path, output_path):
     attendence["CUNY EMPLID"] = attendence["CUNY EMPLID"].str.strip()
     registration["EMPLID"] = registration["EMPLID"].str.strip()
 
-    # print(registration["EMPLID"])
-    # print(attendence["CUNY EMPLID"])
-    # print(list(filter(None, matches)))
     workshop_dates = registration.columns[30:]
 
     for workshop_date in workshop_dates:
