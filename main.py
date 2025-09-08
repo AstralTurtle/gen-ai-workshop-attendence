@@ -4,7 +4,9 @@ import argparse
 
 def main(attendence_path, registration_path, output_path):
     attendence = pd.read_excel(
-        attendence_path, dtype={"CUNY EMPLID": str}, parse_dates=[2]
+        attendence_path,
+        dtype={"CUNY EMPLID": str, "Confirm your CUNY EMPLID": str},
+        parse_dates=[2],
     )
     registration = pd.read_excel(
         registration_path, sheet_name="Confirmed", dtype={"EMPLID": str}
@@ -21,6 +23,7 @@ def main(attendence_path, registration_path, output_path):
         daily_attendence = attendence[mask]
 
         attended_emplids = daily_attendence["CUNY EMPLID"].tolist()
+        attended_emplids += daily_attendence["Confirm your CUNY EMPLID"].tolist()
 
         attended_mask = registration["EMPLID"].isin(attended_emplids)
         registration.loc[attended_mask, workshop_date] = True
